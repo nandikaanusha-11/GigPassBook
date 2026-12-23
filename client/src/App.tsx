@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { getHealthStatus } from "./services/healthService";
 import "./App.css";
 import {
@@ -30,15 +31,15 @@ import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 
 const navigationItems = [
-  { label: "Dashboard", icon: DashboardOutlinedIcon },
-  { label: "My Passbook", icon: MenuBookOutlinedIcon },
-  { label: "Upload Records", icon: CloudUploadOutlinedIcon },
-  { label: "Earnings Analytics", icon: BarChartOutlinedIcon },
-  { label: "Income & Expenses", icon: AccountBalanceWalletOutlinedIcon },
-  { label: "Benefits & Schemes", icon: VolunteerActivismOutlinedIcon },
-  { label: "Earnings Coach", icon: AutoAwesomeOutlinedIcon },
-  { label: "Reports", icon: DescriptionOutlinedIcon },
-  { label: "My Profile", icon: PersonOutlineOutlinedIcon },
+  { label: "Dashboard", path: "/dashboard", icon: DashboardOutlinedIcon },
+  { label: "My Passbook", path: "/passbook", icon: MenuBookOutlinedIcon },
+  { label: "Upload Records", path: "/upload", icon: CloudUploadOutlinedIcon },
+  { label: "Earnings Analytics", path: "/analytics", icon: BarChartOutlinedIcon },
+  { label: "Income & Expenses", path: "/finances", icon: AccountBalanceWalletOutlinedIcon },
+  { label: "Benefits & Schemes", path: "/benefits", icon: VolunteerActivismOutlinedIcon },
+  { label: "Earnings Coach", path: "/coach", icon: AutoAwesomeOutlinedIcon },
+  { label: "Reports", path: "/reports", icon: DescriptionOutlinedIcon },
+  { label: "My Profile", path: "/profile", icon: PersonOutlineOutlinedIcon },
 ];
 
 const overviewCards = [
@@ -63,7 +64,12 @@ const overviewCards = [
 ];
 
 function App() {
-  const [activeSection, setActiveSection] = useState("Dashboard");
+  const navigate = useNavigate();
+const location = useLocation();
+
+const activeSection =
+  navigationItems.find((item) => item.path === location.pathname)?.label ??
+  "Dashboard";
 
   const [apiStatus, setApiStatus] = useState<
   "checking" | "healthy" | "degraded" | "unreachable"
@@ -111,8 +117,8 @@ useEffect(() => {
             return (
               <ListItemButton
                 key={item.label}
-                selected={selected}
-                onClick={() => setActiveSection(item.label)}
+                selected={location.pathname === item.path}
+               onClick={() => navigate(item.path)}
                 className="navigation-item"
                 aria-current={selected ? "page" : undefined}
               >
