@@ -12,10 +12,22 @@ function App() {
 
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/passbook" element={<SectionPage title="My Passbook" />} />
-        <Route path="/upload" element={<SectionPage title="Upload Records" />} />
-        <Route path="/analytics" element={<SectionPage title="Earnings Analytics" />} />
-        <Route path="/finances" element={<SectionPage title="Income & Expenses" />} />
-        <Route path="/benefits" element={<SectionPage title="Benefits & Schemes" />} />
+        <Route
+          path="/upload"
+          element={<SectionPage title="Upload Records" />}
+        />
+        <Route
+          path="/analytics"
+          element={<SectionPage title="Earnings Analytics" />}
+        />
+        <Route
+          path="/finances"
+          element={<SectionPage title="Income & Expenses" />}
+        />
+        <Route
+          path="/benefits"
+          element={<SectionPage title="Benefits & Schemes" />}
+        />
         <Route path="/coach" element={<SectionPage title="Earnings Coach" />} />
         <Route path="/reports" element={<SectionPage title="Reports" />} />
         <Route path="/profile" element={<SectionPage title="My Profile" />} />

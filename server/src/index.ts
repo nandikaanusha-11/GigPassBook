@@ -2,8 +2,9 @@ import "dotenv/config";
 import app from "./app.js";
 import connectDB from "./config/db.js";
 import logger from "./utils/logger.js";
-
-const PORT = Number(process.env.PORT) || 8000;
+import env from "./config/env.js";
+import mongoose from "mongoose";
+const PORT = env.PORT;
 
 const startServer = async () => {
   try {
@@ -12,16 +13,22 @@ const startServer = async () => {
     const server = app.listen(PORT, () => {
       logger.info("GigPassbook API started", {
         port: PORT,
-        environment: process.env.NODE_ENV || "development",
+        environment: env.NODE_ENV,
       });
     });
 
     const shutdown = (signal: string) => {
       logger.info("Shutdown signal received", { signal });
 
-      server.close(() => {
-        logger.info("HTTP server closed");
-        process.exit(0);
+      server.close(async () => {
+        try {
+          await mongoose.connection.close();
+          logger.info("HTTP server and MongoDB connection closed");
+          process.exit(0);
+        } catch (error) {
+          logger.error("Error during server shutdown", { error });
+          process.exit(1);
+        }
       });
     };
 

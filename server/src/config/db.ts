@@ -1,14 +1,11 @@
 import mongoose from "mongoose";
 import logger from "../utils/logger.js";
+import env from "./env.js";
 
 const connectDB = async (): Promise<void> => {
   const mongoURI = process.env.MONGO_URI;
 
-  if (!mongoURI) {
-    throw new Error("MONGO_URI is not defined in environment variables");
-  }
-
-  await mongoose.connect(mongoURI);
+  await mongoose.connect(env.MONGO_URI);
 
   logger.info("MongoDB connected successfully", {
     host: mongoose.connection.host,

@@ -6,7 +6,7 @@ if (!API_BASE_URL) {
 
 export async function apiRequest<T>(
   endpoint: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<T> {
   let response: Response;
 
@@ -32,9 +32,7 @@ export async function apiRequest<T>(
 
   if (!response.ok) {
     const message =
-      typeof data === "object" &&
-      data !== null &&
-      "message" in data
+      typeof data === "object" && data !== null && "message" in data
         ? String(data.message)
         : `Request failed with status ${response.status}`;
 

@@ -10,7 +10,14 @@ const app = express();
 app.use(helmet());
 
 // Allow frontend communication (we'll restrict origins later)
-app.use(cors());
+import env from "./config/env.js";
+
+app.use(
+  cors({
+    origin: env.CLIENT_URL,
+    credentials: true,
+  }),
+);
 
 // Parse incoming JSON requests
 app.use(express.json({ limit: "10kb" }));

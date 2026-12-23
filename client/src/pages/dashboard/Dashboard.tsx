@@ -45,8 +45,8 @@ function Dashboard() {
             Your work, all in one place.
           </Typography>
           <Typography color="text.secondary" sx={{ mt: 1 }}>
-            Track your earnings, understand your work history and stay
-            informed about your benefits.
+            Track your earnings, understand your work history and stay informed
+            about your benefits.
           </Typography>
         </Box>
 
@@ -97,8 +97,8 @@ function Dashboard() {
             </Typography>
 
             <Typography color="text.secondary" variant="body2">
-              Your consolidated earnings will appear here once records
-              are uploaded and verified.
+              Your consolidated earnings will appear here once records are
+              uploaded and verified.
             </Typography>
 
             <Box className="empty-chart">

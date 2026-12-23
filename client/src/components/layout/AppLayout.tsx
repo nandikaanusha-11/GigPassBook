@@ -13,6 +13,7 @@ import {
   ListItemIcon,
   ListItemText,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 
@@ -31,9 +32,21 @@ const navigationItems = [
   { label: "Dashboard", path: "/dashboard", icon: DashboardOutlinedIcon },
   { label: "My Passbook", path: "/passbook", icon: MenuBookOutlinedIcon },
   { label: "Upload Records", path: "/upload", icon: CloudUploadOutlinedIcon },
-  { label: "Earnings Analytics", path: "/analytics", icon: BarChartOutlinedIcon },
-  { label: "Income & Expenses", path: "/finances", icon: AccountBalanceWalletOutlinedIcon },
-  { label: "Benefits & Schemes", path: "/benefits", icon: VolunteerActivismOutlinedIcon },
+  {
+    label: "Earnings Analytics",
+    path: "/analytics",
+    icon: BarChartOutlinedIcon,
+  },
+  {
+    label: "Income & Expenses",
+    path: "/finances",
+    icon: AccountBalanceWalletOutlinedIcon,
+  },
+  {
+    label: "Benefits & Schemes",
+    path: "/benefits",
+    icon: VolunteerActivismOutlinedIcon,
+  },
   { label: "Earnings Coach", path: "/coach", icon: AutoAwesomeOutlinedIcon },
   { label: "Reports", path: "/reports", icon: DescriptionOutlinedIcon },
   { label: "My Profile", path: "/profile", icon: PersonOutlineOutlinedIcon },
@@ -60,7 +73,7 @@ function AppLayout() {
           setApiStatus(
             data.success && data.services.database === "connected"
               ? "healthy"
-              : "degraded"
+              : "degraded",
           );
         }
       })
@@ -91,22 +104,29 @@ function AppLayout() {
             const selected = location.pathname === item.path;
 
             return (
-              <ListItemButton
+              <Tooltip
                 key={item.label}
-                selected={selected}
-                onClick={() => navigate(item.path)}
-                className="navigation-item"
-                aria-current={selected ? "page" : undefined}
+                title={item.label}
+                placement="right"
+                arrow
               >
-                <ListItemIcon className="navigation-icon">
-                  <Icon />
-                </ListItemIcon>
+                <ListItemButton
+                  key={item.label}
+                  selected={selected}
+                  onClick={() => navigate(item.path)}
+                  className="navigation-item"
+                  aria-current={selected ? "page" : undefined}
+                >
+                  <ListItemIcon className="navigation-icon">
+                    <Icon />
+                  </ListItemIcon>
 
-                <ListItemText
-                  primary={item.label}
-                  className="navigation-text"
-                />
-              </ListItemButton>
+                  <ListItemText
+                    primary={item.label}
+                    className="navigation-text"
+                  />
+                </ListItemButton>
+              </Tooltip>
             );
           })}
         </List>

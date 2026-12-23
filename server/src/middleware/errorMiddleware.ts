@@ -2,16 +2,9 @@ import type { ErrorRequestHandler } from "express";
 import AppError from "../utils/AppError.js";
 import logger from "../utils/logger.js";
 
-const errorMiddleware: ErrorRequestHandler = (
-  err,
-  _req,
-  res,
-  _next
-) => {
+const errorMiddleware: ErrorRequestHandler = (err, _req, res, _next) => {
   const error =
-    err instanceof AppError
-      ? err
-      : new AppError("Internal server error", 500);
+    err instanceof AppError ? err : new AppError("Internal server error", 500);
 
   logger.error("API request failed", {
     message: err.message,
